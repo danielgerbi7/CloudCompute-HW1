@@ -69,7 +69,8 @@ public class UserController {
             produces = MediaType.APPLICATION_JSON_VALUE
     )
     public UserBoundary[] getUsersByEmailDomain(
-            @RequestParam("value") String domain,
+            @RequestParam(name = "criteria",required = false) String criteria,
+            @RequestParam(value = "value", required = false) String domain,
             @RequestParam("page") int page,
             @RequestParam("size") int size) {
 
@@ -84,7 +85,8 @@ public class UserController {
             produces = MediaType.APPLICATION_JSON_VALUE
     )
     public UserBoundary[] getUsersByRole(
-            @RequestParam("value") String role,
+            @RequestParam(name = "criteria",required = false) String criteria,
+            @RequestParam(value = "value", required = false) String role,
             @RequestParam("page") int page,
             @RequestParam("size") int size) {
 
@@ -98,6 +100,7 @@ public class UserController {
             produces = MediaType.APPLICATION_JSON_VALUE
     )
     public UserBoundary[] getUsersByRegistrationToday(
+            @RequestParam(name = "criteria",required = false) String criteria,
             @RequestParam("page") int page,
             @RequestParam("size") int size) {
 
